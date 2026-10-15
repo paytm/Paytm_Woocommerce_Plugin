@@ -27,9 +27,15 @@ class WC_Paytm extends WC_Payment_Gateway
             $this->icon= esc_url("https://staticpg.paytmpayments.com/pg_plugins_logo/paytm_logo_paymodes.svg");
         }
         $this->has_fields= false;
+        $this->supports = array( 'products' );
 
         $this->init_form_fields();
         $this->init_settings();
+
+        if ( is_array( $this->settings ) && ! array_key_exists( 'enabled', $this->settings ) ) {
+            $this->settings['enabled'] = 'yes';
+            $this->enabled             = 'yes';
+        }
 
         $this->title= PaytmConstants::TITLE;
         $this->description= $this->getSetting('description');
@@ -378,6 +384,9 @@ class WC_Paytm extends WC_Payment_Gateway
             if ($this->getSetting('dcEmi') ==1) {
                 $paytmParams["body"]["userInfo"]["mobile"]= $paramData['cust_mob_no'];
                 
+            }
+            if ( isset( $this->settings['iswebhook'] ) && 'yes' === $this->settings['iswebhook'] ) {
+                $paytmParams["body"]["peonUrl"] = esc_url_raw( get_site_url() . '/?wc-api=WC_Paytm&webhook=yes' );
             }
             $checksum = PaytmChecksum::generateSignature(json_encode($paytmParams["body"], JSON_UNESCAPED_SLASHES), $this->getSetting('merchant_key')); 
 
@@ -810,50 +819,6 @@ class WC_Paytm extends WC_Payment_Gateway
      * End paytm Essential Functions
     **/
 }
-add_action('wp_ajax_setPaymentNotificationUrl', 'setPaymentNotificationUrl');
-
-function setPaymentNotificationUrl() 
-{
-    if ($_POST['environment'] == 0) {
-        $url = PaytmConstants::WEBHOOK_STAGING_URL;
-    } else {
-        $url = PaytmConstants::WEBHOOK_PRODUCTION_URL;
-    }
-        $environment = sanitize_text_field($_POST['environment']);      
-        $mid = sanitize_text_field($_POST['mid']);
-        $mkey = sanitize_text_field($_POST['mkey']);
-        if ($_POST['is_webhook']==1) {
-           $webhookUrl = sanitize_text_field($_POST['webhookUrl']);
-           //$webhookUrl = sanitize_text_field("https://www.dummyUrl.com");
-        } else {
-            $webhookUrl = esc_url("https://www.dummyUrl.com"); //set this when unchecked
-        }
-        $paytmParams = array(
-            "mid"       => $mid,
-            "queryParam" => "notificationUrls",
-            "paymentNotificationUrl" => $webhookUrl
-            
-          );
-        $checksum = PaytmChecksum::generateSignature(json_encode($paytmParams, JSON_UNESCAPED_SLASHES), $mkey); 
-        $res= PaytmHelper::executecUrl($url.'api/v1/external/putMerchantInfo', $paytmParams, $method ='PUT',['x-checksum'=>$checksum]);
-        if (isset($res['success'])) {
-        $message = true;
-        $success = $response;
-        $showMsg = false;
-    } elseif (isset($res['E_400'])) {
-        $message = "Your webhook has already been configured";
-        $success = $response;
-        $showMsg = false;
-    } else {
-        $success = $response;
-        $message = "Something went wrong while configuring webhook. Please login to configure.";
-        $showMsg = true;
-    }
-    echo json_encode(array('message'=> $message,'response'=>$response,'showMsg'=>$showMsg));
-
-    die();
-}
-
 function paytm_enqueue_script() 
 {   
         wp_enqueue_style('paytmadminWoopayment', plugin_dir_url(__FILE__) . 'assets/'.PaytmConstants::PLUGIN_VERSION_FOLDER.'/css/admin/paytm-payments.css', array(), time(), '');    

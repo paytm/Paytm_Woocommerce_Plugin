@@ -13,19 +13,18 @@ final class WC_Paytm_Blocks extends AbstractPaymentMethodType {
     protected $name = 'paytm';
 
     public function initialize() {
-        $this->settings = get_option( 'woocommerce_paytm_settings', [] );
-       // $this->gateway = new WC_Paytm(); 
-    } 
+        $this->settings = get_option( 'woocommerce_paytm_settings', array() );
+    }
 
-    /*  public function is_active() {
-        return $this->gateway->is_available();
-    }   */
+    public function is_active() {
+        return true;
+    }
 
     public function get_payment_method_script_handles() {
 
         wp_register_script(
             'paytm-blocks-integration',
-            plugin_dir_url(__FILE__) .'assets/'.PaytmConstants::PLUGIN_VERSION_FOLDER.'/js/admin/checkout-block.js',
+            plugin_dir_url(__FILE__) .'assets/'.PaytmConstants::PLUGIN_VERSION_FOLDER.'/js/checkout-block.js',
             [
                 'wc-blocks-registry',
                 'wc-settings',
@@ -33,9 +32,10 @@ final class WC_Paytm_Blocks extends AbstractPaymentMethodType {
                 'wp-html-entities',
                 'wp-i18n',
             ],
-            null,
+            PaytmConstants::PLUGIN_VERSION . '-checkout',
             true
         );
+        wp_enqueue_script( 'paytm-blocks-integration' );
         if( function_exists( 'wp_set_script_translations' ) ) {            
             wp_set_script_translations( 'wc_paytm-blocks-integration');
             
@@ -44,11 +44,20 @@ final class WC_Paytm_Blocks extends AbstractPaymentMethodType {
     }
 
     public function get_payment_method_data() {
-        return [
-            'title' => "Pay With Paytm",
-            'description' => $this->settings['description'],
-            'invertLogo' => $this->settings['invertLogo'],
-        ];
+        $supports = array( 'products' );
+        if ( method_exists( $this, 'get_supported_features' ) ) {
+            $parent_supports = $this->get_supported_features();
+            if ( is_array( $parent_supports ) && ! empty( $parent_supports ) ) {
+                $supports = $parent_supports;
+            }
+        }
+
+        return array(
+            'title'       => 'Pay With Paytm',
+            'description' => isset( $this->settings['description'] ) ? $this->settings['description'] : '',
+            'invertLogo'  => isset( $this->settings['invertLogo'] ) ? $this->settings['invertLogo'] : '0',
+            'supports'    => $supports,
+        );
     } 
 
 }

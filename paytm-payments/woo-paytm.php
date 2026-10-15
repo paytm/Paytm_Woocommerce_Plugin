@@ -70,6 +70,40 @@ function paytm_register_order_approval_payment_method_type() {
             $payment_method_registry->register( new WC_Paytm_Blocks );
         }
     );
+    add_action( 'woocommerce_blocks_enqueue_checkout_block_scripts_before', 'paytm_enqueue_block_checkout_script' );
+    add_action( 'woocommerce_blocks_enqueue_cart_block_scripts_before', 'paytm_enqueue_block_checkout_script' );
+}
+
+function paytm_enqueue_block_checkout_script() {
+    if ( ! class_exists( 'WC_Paytm_Blocks' ) ) {
+        return;
+    }
+    $blocks = new WC_Paytm_Blocks();
+    $blocks->initialize();
+    $blocks->get_payment_method_script_handles();
+}
+
+add_filter( 'woocommerce_available_payment_gateways', 'paytm_keep_gateway_available', 99 );
+
+function paytm_keep_gateway_available( $gateways ) {
+    if ( isset( $gateways['paytm'] ) || ! function_exists( 'WC' ) || ! WC()->payment_gateways() ) {
+        return $gateways;
+    }
+
+    $all = WC()->payment_gateways()->payment_gateways();
+    if ( empty( $all['paytm'] ) ) {
+        return $gateways;
+    }
+
+    $settings = get_option( 'woocommerce_paytm_settings', array() );
+    $enabled  = ( is_array( $settings ) && array_key_exists( 'enabled', $settings ) ) ? $settings['enabled'] : 'yes';
+    if ( ! filter_var( $enabled, FILTER_VALIDATE_BOOLEAN ) ) {
+        return $gateways;
+    }
+
+    $all['paytm']->enabled = 'yes';
+    $gateways['paytm']     = $all['paytm'];
+    return $gateways;
 }
 /* ************************************************ */
 
