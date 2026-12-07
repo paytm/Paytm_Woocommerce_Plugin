@@ -3,7 +3,7 @@
  * Plugin Name: Paytm WooCommerce Payment Gateway
  * Plugin URI: https://github.com/Paytm/
  * Description: This plugin allow you to accept payments using Paytm. This plugin will add a Paytm Payment option on WooCommerce checkout page, when user choses Paytm as Payment Method, he will redirected to Paytm website to complete his transaction and on completion his payment, paytm will send that user back to your website along with transactions details. This plugin uses server-to-server verification to add additional security layer for validating transactions. Admin can also see payment status for orders by navigating to WooCommerce > Orders from menu in admin.
- * Version: 2.9.0
+ * Version: 2.9.1
  * Author: Paytm
  * Author URI: https://www.paytmpayments.com/payment-gateway
  * Tags: Paytm, Paytm Payments, PayWithPaytm, Paytm WooCommerce, Paytm Plugin, Paytm Payment Gateway
@@ -356,12 +356,14 @@ if (PaytmConstants::SAVE_PAYTM_RESPONSE) {
         $json = array("success" => false, "response" => '', 'message' => __(PaytmConstants::RESPONSE_ERROR));
 
         if (!empty($_POST['paytm_order_id']) && PaytmConstants::SAVE_PAYTM_RESPONSE) {
-            $reqParams = array(
-                "MID"        => $settings['merchant_id'],
-                "ORDERID"    => sanitize_text_field($_POST['paytm_order_id'])
+            
+            $reqParams['body'] = array(
+            'mid'     => $settings['merchant_id'],
+            'orderId' => sanitize_text_field($_POST['paytm_order_id']),
             );
-
-            $reqParams['CHECKSUMHASH'] = PaytmChecksum::generateSignature($reqParams, $settings['merchant_key']);
+            $reqParams['head'] = array(
+                'signature' => PaytmChecksum::generateSignature(json_encode($reqParams['body'], JSON_UNESCAPED_SLASHES), $merchant_key)
+            );
 
             $retry = 1;
             do {

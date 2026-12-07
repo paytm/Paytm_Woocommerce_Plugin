@@ -627,11 +627,13 @@ class WC_Paytm extends WC_Payment_Gateway
             sleep(1);
         }
 
-        $reqParams = array(
-            'MID'     => $merchant_id,
-            'ORDERID' => $paytm_order_id,
+        $reqParams['body'] = array(
+            'mid'     => $merchant_id,
+            'orderId' => $paytm_order_id,
         );
-        $reqParams['CHECKSUMHASH'] = PaytmChecksum::generateSignature($reqParams, $merchant_key);
+        $reqParams['head'] = array(
+            'signature' => PaytmChecksum::generateSignature(json_encode($reqParams['body'], JSON_UNESCAPED_SLASHES), $merchant_key)
+        );
 
         $retry     = 1;
         $resParams = array();
@@ -640,6 +642,8 @@ class WC_Paytm extends WC_Payment_Gateway
                 PaytmHelper::getPaytmURL(PaytmConstants::ORDER_STATUS_URL, $this->getSetting('environment')),
                 $reqParams
             );
+            /* print_r($resParams);
+            exit; */
             $retry++;
         } while (empty($resParams['STATUS']) && $retry <= PaytmConstants::MAX_RETRY_COUNT);
 

@@ -5,14 +5,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class PaytmConstants{
-    CONST TRANSACTION_STATUS_URL_PRODUCTION= "https://secure.paytmpayments.com/order/status";
-    CONST TRANSACTION_STATUS_URL_STAGING= "https://securestage.paytmpayments.com/order/status";
+    CONST TRANSACTION_STATUS_URL_PRODUCTION= "https://secure.paytmpayments.com/v3/order/status";
+    CONST TRANSACTION_STATUS_URL_STAGING= "https://securestage.paytmpayments.com/v3/order/status";
 
     CONST PRODUCTION_HOST= "https://secure.paytmpayments.com/";
     CONST STAGING_HOST= "https://securestage.paytmpayments.com/";
 
     CONST ORDER_PROCESS_URL= "order/process";
-    CONST ORDER_STATUS_URL= "order/status";
+    CONST ORDER_STATUS_URL= "v3/order/status";
     CONST INITIATE_TRANSACTION_URL= "theia/api/v1/initiateTransaction";
     CONST CHECKOUT_JS_URL= "merchantpgpui/checkoutjs/merchants/MID.js";
 
@@ -29,8 +29,8 @@ class PaytmConstants{
     CONST TIMEOUT= 10;
 
     CONST LAST_UPDATED= "20261207";
-    CONST PLUGIN_VERSION= "2.9.0";
-    CONST PLUGIN_VERSION_FOLDER= "290";
+    CONST PLUGIN_VERSION= "2.9.1";
+    CONST PLUGIN_VERSION_FOLDER= "291";
 
     CONST CUSTOM_CALLBACK_URL= "";
 
