@@ -636,7 +636,7 @@ class WC_Paytm extends WC_Payment_Gateway
         $retry     = 1;
         $resParams = array();
         do {
-            $resParams = PaytmHelper::executecUrl(
+            $resParams = PaytmHelper::executecUrlTxnStatus(
                 PaytmHelper::getPaytmURL(PaytmConstants::ORDER_STATUS_URL, $this->getSetting('environment')),
                 $reqParams
             );

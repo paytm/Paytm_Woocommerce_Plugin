@@ -3,13 +3,13 @@
  * Plugin Name: Paytm WooCommerce Payment Gateway
  * Plugin URI: https://github.com/Paytm/
  * Description: This plugin allow you to accept payments using Paytm. This plugin will add a Paytm Payment option on WooCommerce checkout page, when user choses Paytm as Payment Method, he will redirected to Paytm website to complete his transaction and on completion his payment, paytm will send that user back to your website along with transactions details. This plugin uses server-to-server verification to add additional security layer for validating transactions. Admin can also see payment status for orders by navigating to WooCommerce > Orders from menu in admin.
- * Version: 2.8.9
+ * Version: 2.9.0
  * Author: Paytm
  * Author URI: https://www.paytmpayments.com/payment-gateway
  * Tags: Paytm, Paytm Payments, PayWithPaytm, Paytm WooCommerce, Paytm Plugin, Paytm Payment Gateway
  * Requires at least: 4.0.1
  * Tested up to: 7.1
- * Requires PHP: 7.4
+ * Requires PHP: 8.0
  * Text Domain: Paytm Payments
  * WC requires at least: 2.0.0
  * WC tested up to: 11.1.2
@@ -365,7 +365,7 @@ if (PaytmConstants::SAVE_PAYTM_RESPONSE) {
 
             $retry = 1;
             do {
-                $resParams = PaytmHelper::executecUrl(PaytmHelper::getTransactionStatusURL($settings['environment']), $reqParams);
+                $resParams = PaytmHelper::executecUrlTxnStatus(PaytmHelper::getTransactionStatusURL($settings['environment']), $reqParams);
                 $retry++;
             } while(!$resParams['STATUS'] && $retry < PaytmConstants::MAX_RETRY_COUNT);
 

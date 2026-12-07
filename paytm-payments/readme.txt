@@ -1,10 +1,10 @@
 === Paytm Payment Gateway === 
 Contributors: integrationdevpaytm
 Tags: Paytm, Paytm Payments, PayWithPaytm, Paytm WooCommerce, Paytm Payment Gateway
-Requires PHP: 7.4
+Requires PHP: 8.0
 Requires at least: 4.0.1
-Tested up to: 7.0
-Stable tag: 2.8.9
+Tested up to: 7.1
+Stable tag: 2.9.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,6 +98,11 @@ In case of any issues with integration, please [get in touch](https://www.paytmp
 * Your Paytm Payment Gateway plugin is now setup. You can now accept payments through Paytmm.
 
 == Changelog ==
+
+= 2.9.0 =
+
+* PG Order Status API upgraded
+* PG OrderID Format changed
 
 = 2.8.9 =
 

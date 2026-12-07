@@ -8,7 +8,7 @@ Welcome to the official Paytm Payment Gateway plugin for Woocommerce. Paytm Paym
 
 * Wordpress v3.9.2 or higher
 * Woocommerce v2.4 or higher
-* PHP v5.6.0 or higher
+* PHP v8.0 or higher
 * Php-curl
 
 == Features ==
