@@ -12,7 +12,7 @@ if(!class_exists('PaytmHelper')) :
     class PaytmHelper 
     {
         /* 
-         * Include timestap with order id 
+         * Include timestamp with order id 
          */
         public static function getPaytmOrderId($order_id)
         {
@@ -23,7 +23,7 @@ if(!class_exists('PaytmHelper')) :
         }
     }
         /**
-         * Exclude timestap with order id
+         * Exclude timestamp with order id
          */
         public static function getOrderId($order_id)
         {

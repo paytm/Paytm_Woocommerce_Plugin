@@ -43,7 +43,7 @@ class PaytmConstants{
     CONST DESCRIPTION= "The best payment gateway provider in India for e-payment through credit card, debit card & netbanking.";
 
     CONST FRONT_MESSAGE= "Thank you for your order, please click the button below to pay with paytm.";
-    CONST NOT_FOUND_TXN_URL= "Something went wrong. Kindly contact with us.";
+    CONST NOT_FOUND_TXN_URL= "Something went wrong. Kindly contact us.";
     CONST PAYTM_PAY_BUTTON= "Pay via Paytm";
     CONST CANCEL_ORDER_BUTTON= "Cancel order & Restore cart";
     CONST POPUP_LOADER_TEXT= "Thank you for your order. We are now redirecting you to paytm to make payment.";
@@ -58,17 +58,17 @@ class PaytmConstants{
     CONST SUCCESS_ORDER_MESSAGE= "Thank you for your order. Your payment has been successfully received.";
     CONST RESPONSE_SUCCESS= "Updated <b>STATUS</b> has been fetched";
     CONST RESPONSE_STATUS_SUCCESS= " and Transaction Status has been updated <b>PENDING</b> to <b>%s</b>";
-    CONST RESPONSE_ERROR= "Something went wrong. Please again'";
+    CONST RESPONSE_ERROR= "Something went wrong. Please try again.";
 
     //Error
-    CONST PENDING_ORDER_MESSAGE= "Your payment has been pending!";
-    CONST ERROR_ORDER_MESSAGE= "Your payment has been failed!";
-    CONST ERROR_SERVER_COMMUNICATION= "It seems some issue in server to server communication. Kindly connect with us.";
+    CONST PENDING_ORDER_MESSAGE= "Your payment is pending!";
+    CONST ERROR_ORDER_MESSAGE= "Your payment has failed!";
+    CONST ERROR_SERVER_COMMUNICATION= "There seems to be an issue in server to server communication. Kindly connect with us.";
     CONST ERROR_CHECKSUM_MISMATCH= "Security Error. Checksum Mismatched!";
     CONST ERROR_AMOUNT_MISMATCH= "Security Error. Amount Mismatched!";
-    CONST ERROR_INVALID_ORDER= "No order found to process. Kindly contact with us.";
+    CONST ERROR_INVALID_ORDER= "No order found to process. Kindly contact us.";
     CONST ERROR_CURL_DISABLED= "cURL is not enabled properly. Please verify.";
-    CONST ERROR_CURL_WARNING= "Your server is unable to connect with us. Please contact to Paytm Support.";
+    CONST ERROR_CURL_WARNING= "Your server is unable to connect with us. Please contact Paytm Support.";
 
     CONST WEBHOOK_STAGING_URL= "https://boss-stage.paytmpayments.com/";
     CONST WEBHOOK_PRODUCTION_URL= "https://boss-ext.paytmpayments.com/";
